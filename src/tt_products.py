@@ -84,8 +84,11 @@ def enrich_products(state, usernames: list[str], limit: int = 150, today: str = 
     stats = {"checked": 0, "found": 0, "errors": 0, "left": 0}
     if not todo:
         return stats
+    from .channels import tiktok_proxy
     opts = {"quiet": True, "no_warnings": True, "skip_download": True,
             "extractor_retries": 2, "socket_timeout": 20}
+    if tiktok_proxy():
+        opts["proxy"] = tiktok_proxy()
     fails_in_row = 0
     done = []
     with yt_dlp.YoutubeDL(opts) as ydl:

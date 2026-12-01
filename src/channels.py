@@ -28,10 +28,28 @@ def load_channels(path: str) -> list[str]:
     return users
 
 
+def tiktok_proxy() -> str | None:
+    """Proxy cho các yêu cầu tới TikTok (secret TIKTOK_PROXY), vd http://user:pass@1.2.3.4:8080
+    hoặc socks5://user:pass@1.2.3.4:1080. Chấp nhận cả dạng ip:port:user:pass."""
+    import os
+    p = os.environ.get("TIKTOK_PROXY", "").strip()
+    if not p:
+        return None
+    if "://" not in p:
+        parts = p.split(":")
+        if len(parts) == 4:  # ip:port:user:pass
+            p = f"http://{parts[2]}:{parts[3]}@{parts[0]}:{parts[1]}"
+        else:
+            p = "http://" + p
+    return p
+
+
 def resolve_short_link(url: str) -> str | None:
     try:
+        px = tiktok_proxy()
         r = requests.get(url, allow_redirects=True, timeout=20,
-                         headers={"User-Agent": "Mozilla/5.0"})
+                         headers={"User-Agent": "Mozilla/5.0"},
+                         proxies={"http": px, "https": px} if px else None)
         m = USERNAME_RE.search(r.url)
         return m.group(1) if m else None
     except requests.RequestException:
@@ -49,6 +67,8 @@ def fetch_with_ytdlp(username: str, since_ts: int, max_scan: int) -> list[dict]:
         "extract_flat": "in_playlist", "playlistend": max_scan,
         "extractor_retries": 5, "socket_timeout": 30,
     }
+    if tiktok_proxy():
+        opts["proxy"] = tiktok_proxy()
     videos, old_streak = [], 0
     with yt_dlp.YoutubeDL(opts) as ydl:
         info = ydl.extract_info(f"https://www.tiktok.com/@{username}", download=False, process=False)
