@@ -41,13 +41,13 @@
   },
   {
    "u": "hai1m74review",
-   "videos": 156,
+   "videos": 159,
    "nights": 1,
    "last_snap": "2026-12-01"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 152,
+   "videos": 154,
    "nights": 1,
    "last_snap": "2026-12-01"
   },
@@ -83,16 +83,17 @@
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-01T23:09+07:00",
+  "at": "2026-12-01T23:34+07:00",
   "label": "2026-12-01",
   "channels": 10,
   "videos": 1358,
   "errors": [],
   "product_check": {
-   "checked": 38,
-   "found": 16,
+   "checked": 0,
+   "found": 0,
    "errors": 0,
    "left": 0
-  }
+  },
+  "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200"
  }
 }
