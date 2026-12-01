@@ -58,6 +58,7 @@ jobs:
           ECHOTIK_USERNAME: ${{ secrets.ECHOTIK_USERNAME }}
           ECHOTIK_PASSWORD: ${{ secrets.ECHOTIK_PASSWORD }}
           ECHOTIK_BASE_URL: ${{ secrets.ECHOTIK_BASE_URL }}
+          TIKTOK_PROXY: ${{ secrets.TIKTOK_PROXY }}
         run: |
           if [ "${{ github.event.schedule }}" = "5 17 * * *" ] || [ "${{ inputs.mode }}" = "snapshot" ]; then
             python main.py --snapshot
