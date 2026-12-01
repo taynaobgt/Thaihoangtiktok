@@ -40,6 +40,30 @@ def channel_blocks(day, week, cfg, n_channels, errors, now_ts, win, notes=()) ->
     return blocks
 
 
+def video_products_blocks(day_rank, week_rank, win, n_with_products) -> list[str]:
+    from .tt_products import product_url
+
+    def lines(title, ranked):
+        out = [title]
+        if not ranked:
+            out.append("   Chưa có dữ liệu sản phẩm.")
+            return out
+        for i, p in enumerate(ranked, 1):
+            ch = ", ".join("@" + esc(c) for c in p["channels"][:3]) + ("…" if len(p["channels"]) > 3 else "")
+            top = p["top"]
+            out.append(
+                f"{i}. <a href=\"{product_url(p['id'])}\">{esc(short(p['title'], 80))}</a>\n"
+                f"   📈 <b>+{fmt_num(p['gain'])}</b> view · {p['videos']} video · {ch}\n"
+                f"   ▶️ <a href=\"{esc(top['url'])}\">Video kéo view nhiều nhất</a> (+{fmt_num(top['gain'])})")
+        return out
+
+    blocks = [f"🛍 <b>SẢN PHẨM ĐANG CẮN VIEW NHẤT</b> (từ video của các kênh theo dõi,"
+              f" {n_with_products} video có gắn sản phẩm)"]
+    blocks += lines(f"📅 <b>Ngày {win['day_label']}</b>", day_rank)
+    blocks += lines(f"🗓 <b>7 ngày {win['week_label']}</b>", week_rank)
+    return blocks
+
+
 def _money(v) -> str:
     try:
         x = float(v)

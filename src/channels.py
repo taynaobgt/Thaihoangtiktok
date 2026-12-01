@@ -41,6 +41,8 @@ def resolve_short_link(url: str) -> str | None:
 # ---------------- Nguồn 1: yt-dlp (miễn phí) ----------------
 def fetch_with_ytdlp(username: str, since_ts: int, max_scan: int) -> list[dict]:
     import yt_dlp
+    from .tt_products import install_ytdlp_hook
+    install_ytdlp_hook()
 
     opts = {
         "quiet": True, "no_warnings": True, "skip_download": True,
@@ -70,6 +72,7 @@ def fetch_with_ytdlp(username: str, since_ts: int, max_scan: int) -> list[dict]:
                 "timestamp": ts,
                 "title": e.get("title") or e.get("description") or "",
                 "url": e.get("webpage_url") or e.get("url") or video_url(vid, username),
+                "products": e.get("tt_products") or [],
             })
     return videos
 
@@ -102,6 +105,9 @@ def fetch_with_echotik(client, username: str, since_ts: int) -> list[dict]:
             "timestamp": ts,
             "title": _pick(v, "video_desc", "desc", "title") or "",
             "url": video_url(vid, username),
+            "products": [{"id": str(p.get("product_id")), "title": p.get("product_name") or ""}
+                         for p in (v.get("video_products") or []) if isinstance(p, dict) and p.get("product_id")]
+            if isinstance(v.get("video_products"), list) else [],
         })
     return out
 
@@ -146,6 +152,7 @@ def compute_gains(state, usernames: list[str], cfg: dict, win: dict):
     """Tính lượt xem TĂNG THÊM trong ngày báo cáo và trong 7 ngày, lọc theo ngưỡng."""
     users = {u.lower() for u in usernames}
     day, week = [], []
+    all_day, all_week = [], []  # mọi video (không lọc ngưỡng) để gom theo sản phẩm
     for vid, rec in state.videos.items():
         if rec.get("u", "").lower() not in users:
             continue
@@ -154,11 +161,17 @@ def compute_gains(state, usernames: list[str], cfg: dict, win: dict):
         base = {"id": vid, "username": rec.get("u"), "timestamp": rec.get("ts"),
                 "title": rec.get("title", ""), "url": rec.get("url") or ""}
         g = state.gain(rec, win["d_start"], win["d_end"], win["day_start"])
-        if g and g[0] >= cfg["day_min_views"]:
-            day.append({**base, "gain": g[0], "views": g[1], "approx_from": g[2]})
+        if g:
+            item = {**base, "gain": g[0], "views": g[1], "approx_from": g[2]}
+            all_day.append(item)
+            if g[0] >= cfg["day_min_views"]:
+                day.append(item)
         g = state.gain(rec, win["w_start"], win["d_end"], win["week_start"])
-        if g and g[0] >= cfg["week_min_views"]:
-            week.append({**base, "gain": g[0], "views": g[1], "approx_from": g[2]})
+        if g:
+            item = {**base, "gain": g[0], "views": g[1], "approx_from": g[2]}
+            all_week.append(item)
+            if g[0] >= cfg["week_min_views"]:
+                week.append(item)
     day.sort(key=lambda v: v["gain"], reverse=True)
     week.sort(key=lambda v: v["gain"], reverse=True)
-    return day, week
+    return day, week, all_day, all_week

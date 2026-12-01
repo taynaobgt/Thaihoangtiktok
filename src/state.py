@@ -44,6 +44,8 @@ class ViewState:
             rec.update({"u": v["username"], "ts": v["timestamp"], "title": (v["title"] or "")[:200],
                         "url": v["url"]})
             rec["snaps"][label] = int(v["views"])
+            if v.get("products"):
+                rec["products"] = v["products"]
 
     def prune(self, today: date, track_days: int):
         cutoff_snap = str(today - timedelta(days=KEEP_SNAP_DAYS))
