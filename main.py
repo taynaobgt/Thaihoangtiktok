@@ -138,7 +138,11 @@ def main():
                     week_rank = aggregate_products(all_week, state.videos, vp_top)
                     blocks.append("")
                     blocks += video_products_blocks(day_rank, week_rank, win, n_with)
-                    if pst.get("left"):
+                    if pst.get("region_blocked"):
+                        blocks.append("⚠️ Không thấy sản phẩm nào trong video: TikTok chỉ hiện giỏ hàng Shop VN "
+                                      "cho người xem ở Việt Nam. Hãy thêm VPN Việt Nam (secret WG_CONFIG) "
+                                      "theo hướng dẫn trong README.")
+                    elif pst.get("left"):
                         blocks.append(f"ℹ️ Còn {pst['left']} video chưa kiểm tra sản phẩm, sẽ kiểm tra dần ở các lần chạy sau.")
                     info.update(video_products_day=len(day_rank), videos_with_products=n_with)
                 info.update(channels=len(users), day_videos=len(day), week_videos=len(week))
