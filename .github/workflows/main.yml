@@ -1,0 +1,65 @@
+name: Bao cao TikTok hang ngay
+
+on:
+  schedule:
+    # 17:05 UTC = 00:05 giờ VN: lưu lượt xem lúc nửa đêm (snapshot)
+    - cron: "5 17 * * *"
+    # 00:43 UTC = 07:43 sáng giờ VN: gửi báo cáo của ngày hôm qua
+    - cron: "43 0 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "report = gửi báo cáo, snapshot = chỉ lưu lượt xem"
+        default: report
+        type: choice
+        options: [report, snapshot]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tiktok-report
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cai thu vien
+        run: |
+          pip install -r requirements.txt
+          pip install -U yt-dlp
+
+      - name: Chay
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ECHOTIK_USERNAME: ${{ secrets.ECHOTIK_USERNAME }}
+          ECHOTIK_PASSWORD: ${{ secrets.ECHOTIK_PASSWORD }}
+          ECHOTIK_BASE_URL: ${{ secrets.ECHOTIK_BASE_URL }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "5 17 * * *" ] || [ "${{ inputs.mode }}" = "snapshot" ]; then
+            python main.py --snapshot
+          else
+            python main.py
+          fi
+
+      - name: Luu lich su luot xem
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add state/ || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Cap nhat luot xem $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
