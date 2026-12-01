@@ -1,6 +1,6 @@
 {
  "last_report": {
-  "at": "2026-12-01T23:18+07:00",
+  "at": "2026-12-01T23:37+07:00",
   "report_date": "2026-11-30",
   "errors": [
    "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":null}"
@@ -17,7 +17,7 @@
   "channels": 10,
   "day_videos": 16,
   "week_videos": 12,
-  "echotik_calls": 3,
+  "echotik_calls": 1,
   "telegram": "ok"
  },
  "channels": [
