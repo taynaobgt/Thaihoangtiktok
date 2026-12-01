@@ -6,7 +6,7 @@ on:
     - cron: "5 17 * * *"
     # 00:43 UTC = 07:43 sáng giờ VN: gửi báo cáo của ngày hôm qua
     - cron: "43 0 * * *"
-  workflow_dispatch:
+  workflow_dispatch:   # nút "Run workflow" để chạy tay
     inputs:
       mode:
         description: "report = gửi báo cáo, snapshot = chỉ lưu lượt xem"
@@ -15,7 +15,7 @@ on:
         options: [report, snapshot]
 
 permissions:
-  contents: write
+  contents: write   # để lưu file state/views.json vào repo
 
 concurrency:
   group: tiktok-report
@@ -25,8 +25,21 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      WG_CONFIG: ${{ secrets.WG_CONFIG }}
     steps:
       - uses: actions/checkout@v4
+
+      # TikTok chỉ hiện sản phẩm Shop VN cho người xem ở Việt Nam -> chạy qua VPN Việt Nam (nếu có)
+      - name: Ket noi VPN Viet Nam
+        if: env.WG_CONFIG != ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq wireguard-tools resolvconf >/dev/null
+          printf '%s\n' "$WG_CONFIG" | sudo tee /etc/wireguard/wg0.conf >/dev/null
+          sudo chmod 600 /etc/wireguard/wg0.conf
+          sudo wg-quick up wg0
+          echo "Quoc gia hien tai: $(curl -s --max-time 10 https://ipinfo.io/country || echo '?')"
 
       - uses: actions/setup-python@v5
         with:
@@ -36,7 +49,7 @@ jobs:
       - name: Cai thu vien
         run: |
           pip install -r requirements.txt
-          pip install -U yt-dlp
+          pip install -U yt-dlp   # luôn dùng bản mới nhất vì TikTok hay đổi
 
       - name: Chay
         env:
@@ -51,6 +64,10 @@ jobs:
           else
             python main.py
           fi
+
+      - name: Ngat VPN
+        if: always() && env.WG_CONFIG != ''
+        run: sudo wg-quick down wg0 || true
 
       - name: Luu lich su luot xem
         if: always()
