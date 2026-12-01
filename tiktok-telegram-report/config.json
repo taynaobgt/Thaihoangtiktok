@@ -1,0 +1,28 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "report_day_offset": 1,
+  "channels": {
+    "source": "auto",
+    "day_min_views": 5000,
+    "week_window_days": 7,
+    "week_min_views": 50000,
+    "max_videos_scan_per_channel": 150,
+    "track_days": 30
+  },
+  "products": {
+    "enabled": true,
+    "region": "VN",
+    "rank_field": 1,
+    "top_n": 200,
+    "min_rank_jump": 20,
+    "max_products_in_report": 0,
+    "category_keywords": [
+      "giày",
+      "shoes",
+      "footwear"
+    ],
+    "category_ids": [],
+    "category_fallback_id": "601352",
+    "recent_video_days": 7
+  }
+}
