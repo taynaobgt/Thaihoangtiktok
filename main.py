@@ -74,6 +74,15 @@ def main():
         client = EchoTikClient.from_env()
 
     ccfg = cfg["channels"]
+    from src.channels import tiktok_proxy
+    if tiktok_proxy():
+        try:
+            import requests
+            px = tiktok_proxy()
+            c = requests.get("https://ipinfo.io/json", proxies={"http": px, "https": px}, timeout=15).json()
+            logging.info("Proxy TikTok: %s / %s", c.get("country"), c.get("city"))
+        except Exception as e:  # noqa: BLE001
+            logging.warning("Proxy TikTok không kết nối được: %s", e)
     state = ViewState(os.path.join(ROOT, "state", "views.json"))
     track_since = now_ts - int(ccfg.get("track_days", 30)) * 86400
 
@@ -140,8 +149,8 @@ def main():
                     blocks += video_products_blocks(day_rank, week_rank, win, n_with)
                     if pst.get("region_blocked"):
                         blocks.append("⚠️ Không thấy sản phẩm nào trong video: TikTok chỉ hiện giỏ hàng Shop VN "
-                                      "cho người xem ở Việt Nam. Hãy thêm VPN Việt Nam (secret WG_CONFIG) "
-                                      "theo hướng dẫn trong README.")
+                                      "cho người xem ở Việt Nam. Hãy thêm proxy Việt Nam (secret TIKTOK_PROXY) "
+                                      "hoặc VPN Việt Nam (secret WG_CONFIG) theo hướng dẫn trong README.")
                     elif pst.get("left"):
                         blocks.append(f"ℹ️ Còn {pst['left']} video chưa kiểm tra sản phẩm, sẽ kiểm tra dần ở các lần chạy sau.")
                     info.update(video_products_day=len(day_rank), videos_with_products=n_with)
