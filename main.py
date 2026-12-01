@@ -75,14 +75,22 @@ def main():
 
     ccfg = cfg["channels"]
     from src.channels import tiktok_proxy
+    proxy_info = None
     if tiktok_proxy():
         try:
             import requests
             px = tiktok_proxy()
             c = requests.get("https://ipinfo.io/json", proxies={"http": px, "https": px}, timeout=15).json()
-            logging.info("Proxy TikTok: %s / %s", c.get("country"), c.get("city"))
+            proxy_info = f"{c.get('country')} / {c.get('city')} / {c.get('org')}"
+            r = requests.get("https://www.tiktok.com/@tiktok", proxies={"http": px, "https": px}, timeout=20,
+                             headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                                      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"})
+            proxy_info += f" · TikTok HTTP {r.status_code}" + (
+                " (trang xác minh/captcha)" if "captcha" in r.text.lower() or "verify" in r.text[:3000].lower()
+                else "")
         except Exception as e:  # noqa: BLE001
-            logging.warning("Proxy TikTok không kết nối được: %s", e)
+            proxy_info = f"LỖI kết nối proxy: {str(e)[:150]}"
+        logging.info("Proxy TikTok: %s", proxy_info)
     state = ViewState(os.path.join(ROOT, "state", "views.json"))
     track_since = now_ts - int(ccfg.get("track_days", 30)) * 86400
 
@@ -103,7 +111,7 @@ def main():
             status.update(ROOT, "last_snapshot", {
                 "at": now.isoformat(timespec="minutes"), "label": str(now.date()),
                 "channels": len(users), "videos": len(vids), "errors": errors,
-                "product_check": pstats,
+                "product_check": pstats, "proxy": proxy_info,
             }, state, users)
         return 0
 
@@ -147,13 +155,17 @@ def main():
                     week_rank = aggregate_products(all_week, state.videos, vp_top)
                     blocks.append("")
                     blocks += video_products_blocks(day_rank, week_rank, win, n_with)
-                    if pst.get("region_blocked"):
+                    if pst.get("errors") and not pst.get("checked"):
+                        blocks.append(f"⚠️ Không mở được video để lấy sản phẩm: {html_escape(pst.get('first_error'))}"
+                                      + (f" · Proxy: {html_escape(proxy_info)}" if proxy_info else ""))
+                    elif pst.get("region_blocked"):
                         blocks.append("⚠️ Không thấy sản phẩm nào trong video: TikTok chỉ hiện giỏ hàng Shop VN "
                                       "cho người xem ở Việt Nam. Hãy thêm proxy Việt Nam (secret TIKTOK_PROXY) "
                                       "hoặc VPN Việt Nam (secret WG_CONFIG) theo hướng dẫn trong README.")
                     elif pst.get("left"):
                         blocks.append(f"ℹ️ Còn {pst['left']} video chưa kiểm tra sản phẩm, sẽ kiểm tra dần ở các lần chạy sau.")
-                    info.update(video_products_day=len(day_rank), videos_with_products=n_with)
+                    info.update(video_products_day=len(day_rank), videos_with_products=n_with,
+                                proxy=proxy_info, product_check=pst)
                 info.update(channels=len(users), day_videos=len(day), week_videos=len(week))
                 info["errors"] += [f"@{u}: {e}" for u, e in errors]
         except Exception as e:  # noqa: BLE001
