@@ -147,6 +147,13 @@ async function statusCmd(env, chat) {
     lines.push(`${age < 26 ? "✅" : "⚠️"} Chụp lượt xem gần nhất: ${fmtTime(snap.at)} (${ago(age)}) · ` +
       `${snap.videos} video / ${snap.channels} kênh` +
       ((snap.errors || []).length ? ` · ${snap.errors.length} kênh lỗi` : ""));
+    const pc = snap.product_check || {};
+    if (pc.checked !== undefined) {
+      lines.push(`   🛍 Kiểm tra sản phẩm: ${pc.checked} video, có SP: ${pc.found}, lỗi: ${pc.errors}, còn lại: ${pc.left}` +
+        (pc.region_blocked ? " · ⚠️ không thấy SP (IP ngoài VN?)" : ""));
+      if (pc.first_error) lines.push(`   ⚠️ ${esc(String(pc.first_error).slice(0, 160))}`);
+    }
+    if (snap.proxy) lines.push(`   🌐 Proxy: ${esc(snap.proxy)}`);
   } else lines.push("⚠️ Chưa chụp lượt xem lần nào.");
 
   if (runs.workflow_runs) {
@@ -242,8 +249,15 @@ function parseChannels(text) {
   return out;
 }
 
+// Chấp nhận cả "user/repo", "https://github.com/user/repo", có dấu cách hoặc .git ở cuối
+function repoOf(env) {
+  return String(env.GH_REPO || "").trim()
+    .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+    .replace(/\.git$/i, "").replace(/\/+$/, "");
+}
+
 async function gh(env, path, method = "GET", body) {
-  const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}${path}`, {
+  const r = await fetch(`https://api.github.com/repos/${repoOf(env)}${path}`, {
     method,
     headers: {
       Authorization: `Bearer ${env.GH_TOKEN}`,
@@ -254,12 +268,12 @@ async function gh(env, path, method = "GET", body) {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!r.ok) throw new Error(`GitHub ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  if (!r.ok) throw new Error(`GitHub ${r.status} (repo "${repoOf(env)}"): ${(await r.text()).slice(0, 150)}`);
   return r.status === 204 ? {} : r.json();
 }
 
 async function ghFile(env, path) {
-  const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/contents/${path}?ref=${env.GH_BRANCH || "main"}`, {
+  const r = await fetch(`https://api.github.com/repos/${repoOf(env)}/contents/${path}?ref=${env.GH_BRANCH || "main"}`, {
     headers: {
       Authorization: `Bearer ${env.GH_TOKEN}`,
       Accept: "application/vnd.github.raw+json",
@@ -267,7 +281,7 @@ async function ghFile(env, path) {
       "User-Agent": "tiktok-report-bot",
     },
   });
-  if (!r.ok) throw new Error(`Không đọc được ${path} (GitHub ${r.status})`);
+  if (!r.ok) throw new Error(`Không đọc được ${path} (GitHub ${r.status}, repo "${repoOf(env)}")`);
   return r.text();
 }
 
