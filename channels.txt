@@ -1,0 +1,10 @@
+# ====== DANH SÁCH KÊNH TIKTOK CẦN THEO DÕI ======
+# Mỗi dòng 1 link kênh (hoặc chỉ cần @username).
+# Dòng bắt đầu bằng # là ghi chú, tool sẽ bỏ qua.
+# Ví dụ:
+#   https://www.tiktok.com/@khaby.lame
+#   @tiktok
+#
+# Thêm link kênh của bạn bên dưới:
+
+https://www.tiktok.com/@tiktok
