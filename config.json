@@ -11,7 +11,8 @@
   },
   "video_products": {
     "enabled": true,
-    "top": 10
+    "top": 10,
+    "check_per_run": 150
   },
   "products": {
     "enabled": true,

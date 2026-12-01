@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from src import status, telegram
 from src.channels import collect_channel_videos, compute_gains, load_channels
-from src.tt_products import aggregate as aggregate_products
+from src.tt_products import aggregate as aggregate_products, enrich_products
 from src.echotik import EchoTikClient
 from src.products import attach_videos, find_rising_products, resolve_categories
 from src.report import channel_blocks, header, product_blocks, video_products_blocks
@@ -84,11 +84,17 @@ def main():
         state.record(vids, str(now.date()))
         state.prune(now.date(), int(ccfg.get("track_days", 30)))
         state.save()
+        vpcfg = cfg.get("video_products", {})
+        pstats = {}
+        if vpcfg.get("enabled", True):
+            pstats = enrich_products(state, users, int(vpcfg.get("check_per_run", 150)), str(now.date()))
+            state.save()
         logging.info("Snapshot %s: %d video, %d kênh lỗi", now.date(), len(vids), len(errors))
         if not args.dry_run:
             status.update(ROOT, "last_snapshot", {
                 "at": now.isoformat(timespec="minutes"), "label": str(now.date()),
                 "channels": len(users), "videos": len(vids), "errors": errors,
+                "product_check": pstats,
             }, state, users)
         return 0
 
@@ -121,6 +127,10 @@ def main():
                 blocks += channel_blocks(day, week, ccfg, len(users), errors, now_ts, win, notes)
                 vp_top = int(cfg.get("video_products", {}).get("top", 10))
                 if cfg.get("video_products", {}).get("enabled", True):
+                    pst = enrich_products(state, users, int(cfg["video_products"].get("check_per_run", 150)),
+                                          str(now.date()))
+                    if pst.get("checked"):
+                        state.save()
                     tracked = {k: r for k, r in state.videos.items()
                                if r.get("u", "").lower() in {u.lower() for u in users}}
                     n_with = sum(1 for r in tracked.values() if r.get("products"))
@@ -128,6 +138,8 @@ def main():
                     week_rank = aggregate_products(all_week, state.videos, vp_top)
                     blocks.append("")
                     blocks += video_products_blocks(day_rank, week_rank, win, n_with)
+                    if pst.get("left"):
+                        blocks.append(f"ℹ️ Còn {pst['left']} video chưa kiểm tra sản phẩm, sẽ kiểm tra dần ở các lần chạy sau.")
                     info.update(video_products_day=len(day_rank), videos_with_products=n_with)
                 info.update(channels=len(users), day_videos=len(day), week_videos=len(week))
                 info["errors"] += [f"@{u}: {e}" for u, e in errors]
