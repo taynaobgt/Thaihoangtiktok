@@ -9,11 +9,15 @@
     "max_videos_scan_per_channel": 150,
     "track_days": 30
   },
+  "video_products": {
+    "enabled": true,
+    "top": 10
+  },
   "products": {
     "enabled": true,
     "region": "VN",
     "rank_field": 1,
-    "top_n": 200,
+    "top_n": 100,
     "min_rank_jump": 20,
     "max_products_in_report": 0,
     "category_keywords": [

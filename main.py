@@ -16,9 +16,10 @@ from zoneinfo import ZoneInfo
 
 from src import status, telegram
 from src.channels import collect_channel_videos, compute_gains, load_channels
+from src.tt_products import aggregate as aggregate_products
 from src.echotik import EchoTikClient
 from src.products import attach_videos, find_rising_products, resolve_categories
-from src.report import channel_blocks, header, product_blocks
+from src.report import channel_blocks, header, product_blocks, video_products_blocks
 from src.state import ViewState
 from src.utils import html_escape
 
@@ -112,12 +113,22 @@ def main():
                     state.save()
                     notes.append(f"{len(missing)} kênh chưa có snapshot lúc nửa đêm nên lấy số liệu "
                                  f"lúc {now:%H:%M} (lượt tăng có thể cao hơn thực tế một chút).")
-                day, week = compute_gains(state, users, ccfg, win)
+                day, week, all_day, all_week = compute_gains(state, users, ccfg, win)
                 have_start = any(str(win["d_start"]) in r.get("snaps", {}) for r in state.videos.values())
                 if not have_start:
                     notes.append("Đang thu thập dữ liệu: cần ít nhất 1 đêm lưu lượt xem để tính lượt tăng "
                                  "chính xác (hiện chỉ tính được video mới đăng). Mục 7 ngày cần đủ 7 đêm.")
                 blocks += channel_blocks(day, week, ccfg, len(users), errors, now_ts, win, notes)
+                vp_top = int(cfg.get("video_products", {}).get("top", 10))
+                if cfg.get("video_products", {}).get("enabled", True):
+                    tracked = {k: r for k, r in state.videos.items()
+                               if r.get("u", "").lower() in {u.lower() for u in users}}
+                    n_with = sum(1 for r in tracked.values() if r.get("products"))
+                    day_rank = aggregate_products(all_day, state.videos, vp_top)
+                    week_rank = aggregate_products(all_week, state.videos, vp_top)
+                    blocks.append("")
+                    blocks += video_products_blocks(day_rank, week_rank, win, n_with)
+                    info.update(video_products_day=len(day_rank), videos_with_products=n_with)
                 info.update(channels=len(users), day_videos=len(day), week_videos=len(week))
                 info["errors"] += [f"@{u}: {e}" for u, e in errors]
         except Exception as e:  # noqa: BLE001
@@ -133,9 +144,10 @@ def main():
             blocks.append("⚠️ Chưa cấu hình ECHOTIK_USERNAME / ECHOTIK_PASSWORD nên bỏ qua phần sản phẩm.")
         else:
             try:
-                cats = resolve_categories(client, pcfg)
+                cache_dir = os.path.join(ROOT, "state")
+                cats = resolve_categories(client, pcfg, cache_dir)
                 cat_label = ", ".join(n for _, n in cats if n) if cats[0][0] else ""
-                rising, d, d_prev = find_rising_products(client, pcfg, report_date, cats)
+                rising, d, d_prev = find_rising_products(client, pcfg, report_date, cats, cache_dir)
                 limit = int(pcfg.get("max_products_in_report", 0) or 0)
                 shown = rising[:limit] if limit > 0 else rising
                 attach_videos(client, shown, pcfg.get("recent_video_days", 7))
@@ -148,6 +160,10 @@ def main():
                 info["errors"].append(f"Sản phẩm: {e}")
             logging.info("Đã gọi EchoTik %d lần", client.calls)
             info["echotik_calls"] = client.calls
+            credit = client.credit_balance()
+            if credit is not None:
+                info["echotik_credit"] = credit
+                blocks.append(f"💳 EchoTik: lần này gọi {client.calls} lần · còn lại: {html_escape(credit)}")
 
     messages = telegram.split_message(blocks)
     try:
