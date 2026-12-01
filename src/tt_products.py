@@ -67,6 +67,49 @@ def install_ytdlp_hook():
     _installed = True
 
 
+def enrich_products(state, usernames: list[str], limit: int = 150, today: str = "") -> dict:
+    """Mở trang từng video (mỗi video 1 lần) để lấy sản phẩm gắn giỏ hàng.
+    Ưu tiên video có nhiều lượt xem. Trả về thống kê."""
+    import time
+    import yt_dlp
+
+    install_ytdlp_hook()
+    users = {u.lower() for u in usernames}
+    todo = [(vid, r) for vid, r in state.videos.items()
+            if r.get("u", "").lower() in users and "pchk" not in r]
+    todo.sort(key=lambda x: max(x[1].get("snaps", {}).values() or [0]), reverse=True)
+    todo = todo[:limit]
+    stats = {"checked": 0, "found": 0, "errors": 0, "left": 0}
+    if not todo:
+        return stats
+    opts = {"quiet": True, "no_warnings": True, "skip_download": True,
+            "extractor_retries": 2, "socket_timeout": 20}
+    fails_in_row = 0
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        for vid, rec in todo:
+            url = rec.get("url") or f"https://www.tiktok.com/@{rec.get('u')}/video/{vid}"
+            try:
+                info = ydl.extract_info(url, download=False, process=False)
+                prods = info.get("tt_products") or []
+                rec["products"] = prods
+                rec["pchk"] = today or "1"
+                stats["checked"] += 1
+                stats["found"] += bool(prods)
+                fails_in_row = 0
+            except Exception as e:  # noqa: BLE001
+                stats["errors"] += 1
+                fails_in_row += 1
+                log.warning("Không mở được video %s: %s", vid, str(e).splitlines()[0][:120])
+                if fails_in_row >= 8:
+                    log.warning("Lỗi liên tiếp nhiều lần, dừng lấy sản phẩm ở lượt này")
+                    break
+            time.sleep(0.8)
+    stats["left"] = sum(1 for r in state.videos.values()
+                        if r.get("u", "").lower() in users and "pchk" not in r)
+    log.info("Lấy sản phẩm từ video: %s", stats)
+    return stats
+
+
 def product_url(pid: str) -> str:
     return f"https://shop.tiktok.com/view/product/{pid}?region=VN&locale=vi-VN"
 

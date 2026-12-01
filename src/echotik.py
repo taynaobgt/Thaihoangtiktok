@@ -19,6 +19,20 @@ class EchoTikError(RuntimeError):
     pass
 
 
+class EchoTikFatal(EchoTikError):
+    """Lỗi không nên thử lại (sai tài khoản, hết credit, sai tham số)."""
+
+
+HTTP_MSG = {
+    400: "Tham số không hợp lệ (HTTP 400)",
+    401: "Sai tài khoản/mật khẩu EchoTik API (HTTP 401)",
+    402: "Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). "
+         "Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik",
+    403: "Tài khoản EchoTik không có quyền dùng API này (HTTP 403)",
+    404: "Sai địa chỉ API (HTTP 404) – kiểm tra ECHOTIK_BASE_URL",
+}
+
+
 class EchoTikClient:
     def __init__(self, username: str, password: str, base_url: str | None = None,
                  min_interval: float = 0.35, retries: int = 3):
@@ -54,22 +68,36 @@ class EchoTikClient:
                 self.calls += 1
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise EchoTikError(f"HTTP {r.status_code}")
-                if r.status_code == 401:
-                    raise EchoTikError("Sai tài khoản/mật khẩu EchoTik API (HTTP 401)")
-                r.raise_for_status()
+                if 400 <= r.status_code < 500:  # lỗi phía mình -> không thử lại để khỏi tốn credit
+                    raise EchoTikFatal(f"{path}: {HTTP_MSG.get(r.status_code, f'HTTP {r.status_code}')}"
+                                       f" {r.text[:150]}".strip())
                 body = r.json()
                 if body.get("code") not in (0, "0", 200, None):
-                    raise EchoTikError(f"EchoTik lỗi code={body.get('code')}: {body.get('message')}")
+                    raise EchoTikFatal(f"{path}: EchoTik lỗi code={body.get('code')}: {body.get('message')}")
                 return body.get("data")
+            except EchoTikFatal:
+                raise
             except EchoTikError as e:
                 last_err = e
-                if "401" in str(e):
-                    raise
             except (requests.RequestException, ValueError) as e:
                 last_err = e
             log.warning("EchoTik %s lỗi (lần %d/%d): %s", path, attempt, self.retries, last_err)
             time.sleep(2 * attempt)
         raise EchoTikError(f"Gọi {path} thất bại: {last_err}")
+
+    def credit_balance(self):
+        """Số lượt gọi còn lại (None nếu không đọc được)."""
+        try:
+            data = self.get("/user/credit/balance/query", {})
+        except EchoTikError as e:
+            log.warning("Không đọc được số credit: %s", e)
+            return None
+        if isinstance(data, dict):
+            for k in ("balance", "remaining", "credit", "credits", "remain", "available"):
+                if k in data:
+                    return data[k]
+            return data
+        return data
 
     # ---------- Product ----------
     def product_ranklist(self, date: str, region: str, rank_field: int = 1, rank_type: int = 1,

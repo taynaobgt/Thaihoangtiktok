@@ -1,7 +1,9 @@
 """Tìm sản phẩm TikTok Shop tăng hạng mạnh trong 1 ngày + 2 video đi kèm."""
+import json
 import logging
+import os
 import time
-from datetime import timedelta
+from datetime import date as _date, timedelta
 
 from .utils import parse_ts, to_int, video_url
 
@@ -14,7 +16,34 @@ def _cat_fields(c: dict):
     return (str(cid) if cid else None), names
 
 
-def resolve_categories(client, cfg: dict) -> list[tuple[str, str]]:
+def _cache_read(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _cache_write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+
+
+def resolve_categories(client, cfg: dict, cache_dir: str | None = None) -> list[tuple[str, str]]:
+    """Có cache: chỉ tra danh mục 1 lần, các ngày sau dùng lại."""
+    key = json.dumps([cfg.get("category_ids"), cfg.get("category_keywords"), cfg["region"]])
+    path = os.path.join(cache_dir, "category.json") if cache_dir else None
+    cached = _cache_read(path) if path else None
+    if cached and cached.get("key") == key:
+        return [tuple(x) for x in cached["cats"]]
+    cats = _resolve_categories(client, cfg)
+    if path and cats:  # lưu lại để các ngày sau không phải tra nữa
+        _cache_write(path, {"key": key, "cats": cats})
+    return cats
+
+
+def _resolve_categories(client, cfg: dict) -> list[tuple[str, str]]:
     """Trả về [(category_id, tên)] cần lọc.
     - category_ids có giá trị -> dùng luôn.
     - Không thì tra danh mục cấp 1 của EchoTik, chọn ngành có tên chứa category_keywords
@@ -25,7 +54,7 @@ def resolve_categories(client, cfg: dict) -> list[tuple[str, str]]:
     if not keywords:
         return [(None, "Tất cả ngành hàng")]
     data = None
-    for params in ({"region": cfg["region"], "language": "vi"}, {"region": cfg["region"]}, {}):
+    for params in ({"region": cfg["region"]}, {}):
         try:
             data = client.get("/category/l1", params)
             if data:
@@ -52,18 +81,41 @@ def resolve_categories(client, cfg: dict) -> list[tuple[str, str]]:
     raise RuntimeError(f"Không tìm thấy ngành hàng khớp {keywords}. Hãy điền category_ids trong config.json")
 
 
-def find_rising_products(client, cfg: dict, report_date, categories=None):
+def cached_ranklist(client, cfg, day, cat, cache_dir):
+    """BXH 1 ngày, lưu cache để hôm sau dùng lại làm 'hôm trước' (tiết kiệm 1/2 số lần gọi)."""
+    path = None
+    if cache_dir:
+        path = os.path.join(cache_dir, "ranklist",
+                            f"{cfg['region']}_{cat or 'all'}_{cfg.get('rank_field', 1)}_{day}.json")
+        data = _cache_read(path)
+        if data:
+            log.info("Dùng BXH đã lưu: %s", os.path.basename(path))
+            return data[: cfg.get("top_n", 100)]
+    data = client.product_ranklist(str(day), cfg["region"], cfg.get("rank_field", 1), 1,
+                                   cfg.get("top_n", 100), cat)
+    if path and data:
+        keep = ("product_id", "product_name", "total_sale_cnt", "total_sale_gmv_amt", "min_price", "max_price")
+        _cache_write(path, [{k: p.get(k) for k in keep} for p in data])
+        # dọn file cũ hơn 7 ngày
+        folder = os.path.dirname(path)
+        cutoff = str(_date.today() - timedelta(days=7))
+        for fn in os.listdir(folder):
+            if fn.endswith(".json") and fn.rsplit("_", 1)[-1][:-5] < cutoff:
+                os.remove(os.path.join(folder, fn))
+    return data
+
+
+def find_rising_products(client, cfg: dict, report_date, categories=None, cache_dir=None):
     """So sánh BXH ngày report_date (D) với ngày D-1, trả về list sản phẩm tăng >= min_rank_jump hạng."""
     d = report_date
     d_prev = d - timedelta(days=1)
-    top_n = cfg.get("top_n", 200)
     jump = cfg.get("min_rank_jump", 20)
     categories = categories or [(None, "Tất cả")]
 
     rising: dict[str, dict] = {}
     for cat, cat_name in categories:
-        cur = client.product_ranklist(str(d), cfg["region"], cfg.get("rank_field", 1), 1, top_n, cat)
-        prev = client.product_ranklist(str(d_prev), cfg["region"], cfg.get("rank_field", 1), 1, top_n, cat)
+        cur = cached_ranklist(client, cfg, d, cat, cache_dir)
+        prev = cached_ranklist(client, cfg, d_prev, cat, cache_dir)
         if not cur:
             raise RuntimeError(f"EchoTik chưa có bảng xếp hạng ngày {d:%d/%m/%Y} "
                                f"(ngành {cat_name}). Có thể dữ liệu chưa cập nhật, "

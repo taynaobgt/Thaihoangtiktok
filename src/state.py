@@ -46,6 +46,7 @@ class ViewState:
             rec["snaps"][label] = int(v["views"])
             if v.get("products"):
                 rec["products"] = v["products"]
+                rec["pchk"] = label
 
     def prune(self, today: date, track_days: int):
         cutoff_snap = str(today - timedelta(days=KEEP_SNAP_DAYS))
