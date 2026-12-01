@@ -105,6 +105,7 @@ def enrich_products(state, usernames: list[str], limit: int = 150, today: str = 
                 fails_in_row = 0
             except Exception as e:  # noqa: BLE001
                 stats["errors"] += 1
+                stats.setdefault("first_error", str(e).splitlines()[0][:200])
                 fails_in_row += 1
                 log.warning("Không mở được video %s: %s", vid, str(e).splitlines()[0][:120])
                 if fails_in_row >= 8:

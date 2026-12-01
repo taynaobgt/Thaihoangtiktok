@@ -133,7 +133,7 @@ class EchoTikClient:
 
     # ---------- Realtime: video của 1 kênh (dự phòng khi yt-dlp bị chặn) ----------
     def realtime_user_videos(self, unique_id: str) -> list[dict]:
-        data = self.get("/rt/video/list", {"unique_id": unique_id}) or []
+        data = self.get("/rt/video/list", {"unique_id": unique_id, "region": "VN"}) or []
         if isinstance(data, dict):
             for key in ("list", "items", "itemList", "aweme_list", "videos"):
                 if isinstance(data.get(key), list):

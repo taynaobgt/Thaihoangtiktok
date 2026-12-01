@@ -57,7 +57,7 @@ def resolve_short_link(url: str) -> str | None:
 
 
 # ---------------- Nguồn 1: yt-dlp (miễn phí) ----------------
-def fetch_with_ytdlp(username: str, since_ts: int, max_scan: int) -> list[dict]:
+def fetch_with_ytdlp(username: str, since_ts: int, max_scan: int, use_proxy: bool = True) -> list[dict]:
     import yt_dlp
     from .tt_products import install_ytdlp_hook
     install_ytdlp_hook()
@@ -67,7 +67,8 @@ def fetch_with_ytdlp(username: str, since_ts: int, max_scan: int) -> list[dict]:
         "extract_flat": "in_playlist", "playlistend": max_scan,
         "extractor_retries": 5, "socket_timeout": 30,
     }
-    if tiktok_proxy():
+    # Đi qua proxy VN: danh sách video có kèm luôn sản phẩm gắn giỏ hàng
+    if tiktok_proxy() and use_proxy:
         opts["proxy"] = tiktok_proxy()
     videos, old_streak = [], 0
     with yt_dlp.YoutubeDL(opts) as ydl:
@@ -144,7 +145,14 @@ def collect_channel_videos(usernames: list[str], cfg: dict, echotik_client=None,
         vids, err = None, None
         if source in ("auto", "ytdlp"):
             try:
-                vids = fetch_with_ytdlp(u, since, cfg.get("max_videos_scan_per_channel", 60))
+                try:
+                    vids = fetch_with_ytdlp(u, since, cfg.get("max_videos_scan_per_channel", 60))
+                except Exception as e:  # noqa: BLE001
+                    if not tiktok_proxy():
+                        raise
+                    # proxy lỗi -> thử lại không dùng proxy (vẫn có lượt xem, chỉ thiếu sản phẩm)
+                    log.warning("@%s lỗi qua proxy (%s), thử lại không proxy", u, str(e).splitlines()[0][:100])
+                    vids = fetch_with_ytdlp(u, since, cfg.get("max_videos_scan_per_channel", 60), use_proxy=False)
                 # yt-dlp thành công nhưng không có view -> coi như lỗi để dùng nguồn dự phòng
                 if vids and not any(v["views"] for v in vids):
                     raise RuntimeError("không lấy được lượt xem")
