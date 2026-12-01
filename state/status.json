@@ -20,25 +20,25 @@
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 150,
+   "videos": 151,
    "nights": 1,
    "last_snap": "2026-12-01"
   },
   {
    "u": "taygiongtram06",
-   "videos": 152,
+   "videos": 157,
    "nights": 1,
    "last_snap": "2026-12-01"
   },
   {
    "u": "hai1m74review",
-   "videos": 150,
+   "videos": 156,
    "nights": 1,
    "last_snap": "2026-12-01"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 150,
+   "videos": 152,
    "nights": 1,
    "last_snap": "2026-12-01"
   },
@@ -74,57 +74,16 @@
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-01T22:58+07:00",
+  "at": "2026-12-01T23:09+07:00",
   "label": "2026-12-01",
   "channels": 10,
-  "videos": 0,
-  "errors": [
-   [
-    "tiktok",
-    "yt-dlp: ERROR: [tiktok:user] tiktok: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try using \"t | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "trunghieucao.m7",
-    "yt-dlp: ERROR: [tiktok:user] trunghieucao.m7: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "taygiongtram06",
-    "yt-dlp: ERROR: [tiktok:user] taygiongtram06: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try  | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "hai1m74review",
-    "yt-dlp: ERROR: [tiktok:user] hai1m74review: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try u | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "lethuylinh.review",
-    "yt-dlp: ERROR: [tiktok:user] lethuylinh.review: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, t | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "thoitrangnu2808_",
-    "yt-dlp: ERROR: [tiktok:user] thoitrangnu2808_: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, tr | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "guhai94",
-    "yt-dlp: ERROR: [tiktok:user] guhai94: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try using \" | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "manhgiayreview",
-    "yt-dlp: ERROR: [tiktok:user] manhgiayreview: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try  | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "hiepm65",
-    "yt-dlp: ERROR: [tiktok:user] hiepm65: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try using \" | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ],
-   [
-    "hoanghiphopdz",
-    "yt-dlp: ERROR: [tiktok:user] hoanghiphopdz: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try u | EchoTik: /rt/video/list: Tham số không hợp lệ (HTTP 400) {\"code\":400,\"message\":\"region：must not be null, \",\"data\":null,\"requestId\":null}"
-   ]
-  ],
+  "videos": 1358,
+  "errors": [],
   "product_check": {
-   "checked": 0,
-   "found": 0,
-   "errors": 8,
-   "left": 1360
+   "checked": 38,
+   "found": 16,
+   "errors": 0,
+   "left": 0
   }
  }
 }
