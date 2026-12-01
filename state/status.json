@@ -1,0 +1,22 @@
+{
+ "last_report": {
+  "at": "2026-12-01T21:40+07:00",
+  "report_date": "2026-11-30",
+  "errors": [
+   "Sản phẩm: Gọi /product/ranklist thất bại: 402 Client Error:  for url: https://open.echotik.live/api/v2/product/ranklist?date=2026-11-29&region=VN&rank_type=1&product_rank_field=1&page_num=8&page_size=10&category_id=601352"
+  ],
+  "channels": 1,
+  "day_videos": 0,
+  "week_videos": 0,
+  "echotik_calls": 39,
+  "telegram": "ok"
+ },
+ "channels": [
+  {
+   "u": "tiktok",
+   "videos": 8,
+   "nights": 1,
+   "last_snap": "2026-12-01"
+  }
+ ]
+}
