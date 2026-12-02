@@ -1,12 +1,12 @@
 {
  "last_report": {
-  "at": "2026-12-02T09:41+07:00",
-  "report_date": "2026-12-01",
+  "at": "2026-12-03T05:03+07:00",
+  "report_date": "2026-12-02",
   "errors": [
-   "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":null}"
+   "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":\"b9026b42-bb8a-4b8a-a266-8c777db1"
   ],
   "video_products_day": 10,
-  "videos_with_products": 1377,
+  "videos_with_products": 1527,
   "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200",
   "product_check": {
    "checked": 0,
@@ -15,8 +15,8 @@
    "left": 0
   },
   "channels": 10,
-  "day_videos": 24,
-  "week_videos": 12,
+  "day_videos": 14,
+  "week_videos": 16,
   "echotik_calls": 1,
   "telegram": "ok"
  },
@@ -24,62 +24,62 @@
   {
    "u": "tiktok",
    "videos": 8,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 168,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "videos": 169,
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "taygiongtram06",
-   "videos": 157,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "videos": 171,
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "hai1m74review",
-   "videos": 163,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "videos": 182,
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 180,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "videos": 201,
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "thoitrangnu2808_",
    "videos": 168,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "guhai94",
    "videos": 180,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "manhgiayreview",
-   "videos": 160,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "videos": 161,
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "hiepm65",
    "videos": 150,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "nights": 3,
+   "last_snap": "2026-12-03"
   },
   {
    "u": "hoanghiphopdz",
    "videos": 159,
-   "nights": 2,
-   "last_snap": "2026-12-02"
+   "nights": 3,
+   "last_snap": "2026-12-03"
   }
  ],
  "last_snapshot": {
