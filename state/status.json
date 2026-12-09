@@ -24,76 +24,75 @@
   {
    "u": "tiktok",
    "videos": 10,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 271,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 287,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "taygiongtram06",
-   "videos": 316,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 345,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "hai1m74review",
-   "videos": 221,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 235,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 284,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 311,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "thoitrangnu2808_",
-   "videos": 259,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 276,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "guhai94",
-   "videos": 365,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 380,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "manhgiayreview",
-   "videos": 225,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 243,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "hiepm65",
-   "videos": 185,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 201,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   },
   {
    "u": "hoanghiphopdz",
-   "videos": 217,
-   "nights": 8,
-   "last_snap": "2026-12-08"
+   "videos": 224,
+   "nights": 9,
+   "last_snap": "2026-12-09"
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-08T12:39+07:00",
-  "label": "2026-12-08",
+  "at": "2026-12-09T09:30+07:00",
+  "label": "2026-12-09",
   "channels": 10,
   "videos": 1358,
   "errors": [],
   "product_check": {
-   "checked": 1,
+   "checked": 0,
    "found": 0,
-   "errors": 1,
-   "left": 1,
-   "first_error": "ERROR: [TikTok] 7716439440847097095: Unable to download webpage: ('Unable to connect to proxy', NewConnectionError(\"HTTPSConnection(host='125.234.209.248', port=29314): Failed to establish a new conne"
+   "errors": 0,
+   "left": 0
   },
   "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200"
  }
