@@ -23,73 +23,73 @@
  "channels": [
   {
    "u": "tiktok",
-   "videos": 10,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 11,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 314,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 335,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "taygiongtram06",
-   "videos": 381,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 411,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "hai1m74review",
-   "videos": 255,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 277,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 352,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 381,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "thoitrangnu2808_",
-   "videos": 295,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 313,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "guhai94",
-   "videos": 418,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 469,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "manhgiayreview",
-   "videos": 265,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 304,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "hiepm65",
-   "videos": 202,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 218,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   },
   {
    "u": "hoanghiphopdz",
-   "videos": 237,
-   "nights": 10,
-   "last_snap": "2026-12-10"
+   "videos": 247,
+   "nights": 11,
+   "last_snap": "2026-12-11"
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-10T13:47+07:00",
-  "label": "2026-12-10",
+  "at": "2026-12-11T15:28+07:00",
+  "label": "2026-12-11",
   "channels": 10,
-  "videos": 1358,
+  "videos": 1359,
   "errors": [],
   "product_check": {
-   "checked": 1,
+   "checked": 2,
    "found": 0,
    "errors": 0,
    "left": 0
