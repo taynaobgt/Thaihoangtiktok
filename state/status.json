@@ -25,75 +25,75 @@
    "u": "tiktok",
    "videos": 11,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 390,
+   "videos": 396,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "taygiongtram06",
-   "videos": 503,
+   "videos": 538,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "hai1m74review",
-   "videos": 330,
+   "videos": 340,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 454,
+   "videos": 459,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "thoitrangnu2808_",
-   "videos": 367,
+   "videos": 385,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "guhai94",
-   "videos": 556,
+   "videos": 568,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "manhgiayreview",
-   "videos": 340,
+   "videos": 359,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "hiepm65",
-   "videos": 239,
+   "videos": 271,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   },
   {
    "u": "hoanghiphopdz",
-   "videos": 276,
+   "videos": 289,
    "nights": 13,
-   "last_snap": "2026-12-14"
+   "last_snap": "2026-12-15"
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-14T14:01+07:00",
-  "label": "2026-12-14",
+  "at": "2026-12-15T20:16+07:00",
+  "label": "2026-12-15",
   "channels": 10,
   "videos": 1356,
   "errors": [],
   "product_check": {
-   "checked": 2,
-   "found": 0,
+   "checked": 1,
+   "found": 1,
    "errors": 0,
    "left": 0
   },
-  "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200"
+  "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200 (trang xác minh/captcha)"
  }
 }
