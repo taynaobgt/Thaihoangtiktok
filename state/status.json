@@ -29,7 +29,7 @@
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 386,
+   "videos": 396,
    "nights": 13,
    "last_snap": "2026-12-16"
   },
@@ -47,31 +47,31 @@
   },
   {
    "u": "lethuylinh.review",
-   "videos": 454,
+   "videos": 458,
    "nights": 13,
    "last_snap": "2026-12-16"
   },
   {
    "u": "thoitrangnu2808_",
-   "videos": 367,
+   "videos": 374,
    "nights": 13,
    "last_snap": "2026-12-16"
   },
   {
    "u": "guhai94",
-   "videos": 537,
+   "videos": 559,
    "nights": 13,
    "last_snap": "2026-12-16"
   },
   {
    "u": "manhgiayreview",
-   "videos": 343,
+   "videos": 348,
    "nights": 13,
    "last_snap": "2026-12-16"
   },
   {
    "u": "hiepm65",
-   "videos": 259,
+   "videos": 261,
    "nights": 13,
    "last_snap": "2026-12-16"
   },
@@ -83,17 +83,17 @@
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-15T20:16+07:00",
-  "label": "2026-12-15",
+  "at": "2026-12-16T14:59+07:00",
+  "label": "2026-12-16",
   "channels": 10,
-  "videos": 1356,
+  "videos": 1355,
   "errors": [],
   "product_check": {
    "checked": 1,
-   "found": 1,
+   "found": 0,
    "errors": 0,
    "left": 0
   },
-  "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200 (trang xác minh/captcha)"
+  "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200"
  }
 }
