@@ -1,12 +1,12 @@
 {
  "last_report": {
-  "at": "2026-12-17T13:38+07:00",
-  "report_date": "2026-12-16",
+  "at": "2026-12-18T12:55+07:00",
+  "report_date": "2026-12-17",
   "errors": [
-   "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":\"c652b73e-8786-4815-ba03-1b023551"
+   "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":null}"
   ],
   "video_products_day": 10,
-  "videos_with_products": 3499,
+  "videos_with_products": 3539,
   "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200",
   "product_check": {
    "checked": 0,
@@ -15,10 +15,10 @@
    "left": 0
   },
   "channels": 10,
-  "day_videos": 54,
-  "week_videos": 50,
+  "day_videos": 68,
+  "week_videos": 46,
   "echotik_calls": 1,
-  "telegram": "ok"
+  "telegram": "lỗi: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
  },
  "channels": [
   {
