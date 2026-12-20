@@ -25,71 +25,71 @@
    "u": "tiktok",
    "videos": 11,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 383,
+   "videos": 387,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "taygiongtram06",
-   "videos": 524,
+   "videos": 515,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "hai1m74review",
-   "videos": 425,
+   "videos": 436,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 497,
+   "videos": 479,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "thoitrangnu2808_",
-   "videos": 366,
+   "videos": 369,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "guhai94",
-   "videos": 534,
+   "videos": 556,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "manhgiayreview",
-   "videos": 356,
+   "videos": 367,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "hiepm65",
-   "videos": 272,
+   "videos": 257,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   },
   {
    "u": "hoanghiphopdz",
-   "videos": 271,
+   "videos": 267,
    "nights": 13,
-   "last_snap": "2026-12-20"
+   "last_snap": "2026-12-21"
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-20T03:12+07:00",
-  "label": "2026-12-20",
+  "at": "2026-12-21T03:33+07:00",
+  "label": "2026-12-21",
   "channels": 10,
-  "videos": 1357,
+  "videos": 1356,
   "errors": [],
   "product_check": {
-   "checked": 1,
+   "checked": 0,
    "found": 0,
    "errors": 0,
    "left": 0
