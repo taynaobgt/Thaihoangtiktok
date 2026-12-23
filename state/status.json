@@ -25,75 +25,74 @@
    "u": "tiktok",
    "videos": 16,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "trunghieucao.m7",
-   "videos": 379,
+   "videos": 380,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "taygiongtram06",
-   "videos": 469,
+   "videos": 437,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "hai1m74review",
-   "videos": 404,
+   "videos": 395,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 447,
+   "videos": 437,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "thoitrangnu2808_",
    "videos": 368,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "guhai94",
-   "videos": 541,
+   "videos": 536,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "manhgiayreview",
-   "videos": 359,
+   "videos": 364,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "hiepm65",
-   "videos": 267,
+   "videos": 248,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   },
   {
    "u": "hoanghiphopdz",
-   "videos": 267,
+   "videos": 264,
    "nights": 13,
-   "last_snap": "2026-12-23"
+   "last_snap": "2026-12-24"
   }
  ],
  "last_snapshot": {
-  "at": "2026-12-23T04:52+07:00",
-  "label": "2026-12-23",
+  "at": "2026-12-24T04:54+07:00",
+  "label": "2026-12-24",
   "channels": 10,
-  "videos": 1361,
+  "videos": 1362,
   "errors": [],
   "product_check": {
-   "checked": 2,
+   "checked": 1,
    "found": 0,
-   "errors": 1,
-   "left": 1,
-   "first_error": "ERROR: [TikTok] 7722222705168141598: Unable to download webpage: ('Unable to connect to proxy', NewConnectionError(\"HTTPSConnection(host='125.234.209.248', port=29314): Failed to establish a new conne"
+   "errors": 0,
+   "left": 0
   },
   "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200"
  }
