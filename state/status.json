@@ -1,12 +1,12 @@
 {
  "last_report": {
-  "at": "2026-12-25T13:58+07:00",
-  "report_date": "2026-12-24",
+  "at": "2026-12-26T13:40+07:00",
+  "report_date": "2026-12-25",
   "errors": [
-   "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":null}"
+   "Sản phẩm: /product/ranklist: Tài khoản EchoTik đã HẾT LƯỢT GỌI / hết credit hoặc gói không hỗ trợ (HTTP 402). Hãy nạp thêm hoặc kiểm tra gói trên dashboard EchoTik {\"code\":402,\"message\":\"Usage Limit Exceeded, Please Contact Administrator to Increase Quota\",\"data\":null,\"requestId\":\"a77e2b2d-ebbf-4b11-83aa-82f93ad8"
   ],
   "video_products_day": 10,
-  "videos_with_products": 3449,
+  "videos_with_products": 3444,
   "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200 (trang xác minh/captcha)",
   "product_check": {
    "checked": 0,
@@ -15,8 +15,8 @@
    "left": 0
   },
   "channels": 10,
-  "day_videos": 75,
-  "week_videos": 59,
+  "day_videos": 74,
+  "week_videos": 63,
   "echotik_calls": 1,
   "telegram": "ok"
  },
