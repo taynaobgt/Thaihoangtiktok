@@ -25,75 +25,76 @@
    "u": "tiktok",
    "videos": 15,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "trunghieucao.m7",
    "videos": 390,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "taygiongtram06",
-   "videos": 271,
+   "videos": 274,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "hai1m74review",
-   "videos": 293,
+   "videos": 268,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "lethuylinh.review",
-   "videos": 423,
+   "videos": 440,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "thoitrangnu2808_",
-   "videos": 369,
+   "videos": 367,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "guhai94",
-   "videos": 603,
+   "videos": 601,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "manhgiayreview",
-   "videos": 397,
+   "videos": 368,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "hiepm65",
-   "videos": 261,
+   "videos": 260,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   },
   {
    "u": "hoanghiphopdz",
-   "videos": 273,
+   "videos": 281,
    "nights": 13,
-   "last_snap": "2027-01-01"
+   "last_snap": "2027-01-02"
   }
  ],
  "last_snapshot": {
-  "at": "2027-01-01T05:37+07:00",
-  "label": "2027-01-01",
+  "at": "2027-01-02T05:39+07:00",
+  "label": "2027-01-02",
   "channels": 10,
-  "videos": 1363,
+  "videos": 1364,
   "errors": [],
   "product_check": {
-   "checked": 1,
+   "checked": 0,
    "found": 0,
-   "errors": 0,
-   "left": 0
+   "errors": 8,
+   "left": 133,
+   "first_error": "ERROR: [TikTok] 7720662678464695583: Unable to download webpage: ('Unable to connect to proxy', NewConnectionError(\"HTTPSConnection(host='125.234.209.248', port=29314): Failed to establish a new conne"
   },
-  "proxy": "VN / Việt Trì / AS7552 Viettel Group · TikTok HTTP 200 (trang xác minh/captcha)"
+  "proxy": "LỖI kết nối proxy: HTTPSConnectionPool(host='ipinfo.io', port=443): Max retries exceeded with url: /json (Caused by ProxyError('Unable to connect to proxy', NewConnectio"
  }
 }
